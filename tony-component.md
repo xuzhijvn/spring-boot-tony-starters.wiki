@@ -11,7 +11,7 @@
 <dependency>
    <groupId>com.tony</groupId>
    <artifactId>tony-component-spring-boot-starter</artifactId>
-   <version>1.0.3-SNAPSHOT</version>
+   <version>1.0.4-SNAPSHOT</version>
 </dependency>
 ```
 
