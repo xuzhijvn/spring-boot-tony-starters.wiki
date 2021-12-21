@@ -68,12 +68,28 @@ public boolean monthlyPay() {
 
 ### 2.2 线程变量
 
-一个注解即可，请求链路结束自动清理ThreadLocal，无需担心线程池等问题
+一个注解即可
 
-```java
-@@ThreadLocalCache
+```Java
+@ThreadLocalCache
 public DriverBO getDriverBO(long driverId) {
     //do something
 }
 ```
+
+- 如果是web请求，请求链路结束自动清理ThreadLocal（ThreadLocalCacheFilter会执行清理动作）
+- 如果是定时任务，没有Filter，则需要指定在哪个方法执行结束之后清理ThreadLocal，可通过
+
+`@ThreadLocalCleaner` 指定：
+
+```TypeScript
+@ThreadLocalCleaner
+public void handle(){
+    System.out.println("do something");
+}
+```
+
+⚠️ 如果业务中使用了线程池，请慎用 ⚠️  
+
+因为，如果执行 `@ThreadLocalCache注解的方法` 和 `执行 @ThreadLocalCleaner注解的方法` 不是同一个线程，会导致OOM
 
