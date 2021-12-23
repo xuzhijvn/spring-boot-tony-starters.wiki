@@ -91,5 +91,5 @@ public void handle(){
 
 ⚠️ 如果业务中使用了线程池，请慎用 ⚠️  
 
-因为，如果执行 `@ThreadLocalCache注解的方法` 和 `执行 @ThreadLocalCleanAfter注解的方法` 不是同一个线程，会导致OOM
+因为，如果执行 `@ThreadLocalCache注解的方法` 和 `执行 @ThreadLocalCleanAfter注解的方法` 不是同一个线程，存在OOM的风险
 
